@@ -1,6 +1,5 @@
 package prueba2parcial2;
 
-import java.io.IOException;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
@@ -20,7 +19,7 @@ public class Prueba2Parcial2 {
             System.out.println("2- Mostrar Tareas");
             System.out.println("3- Completar Tarea");
             System.out.println("4- Salir \n");
-            System.out.println("Elija una opción:");
+            System.out.println("Elija una opción: ");
 
             try {
                 option = scanner.nextInt();
@@ -31,6 +30,9 @@ public class Prueba2Parcial2 {
                         gt.agregarTarea(texto);
                         break;
                     case 2:
+                        System.out.println("  LISTA DE TAREAS");
+                        System.out.println("====================");
+                        System.out.println(gt.mostrarTareas());
                         break;
                     case 3:
                         break;
@@ -40,8 +42,6 @@ public class Prueba2Parcial2 {
             } catch (InputMismatchException e) {
                 scanner.nextLine();
                 System.out.println("Favor ingrese una opción correcta");
-            } catch (IOException e) {
-                System.out.println("Error en disco.");
             }
         } while (option != 4);
 

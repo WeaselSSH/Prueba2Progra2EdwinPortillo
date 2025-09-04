@@ -7,6 +7,7 @@ import java.io.IOException;
 
 public class GestorTareas {
 
+    private int numeroTareas = 1;
     private final File gestorTarea;
     private String path = "gestorTarea.txt";
 
@@ -21,30 +22,45 @@ public class GestorTareas {
             System.out.println(e.getMessage());
         }
     }
-    
+
     public boolean agregarTarea(String texto) {
         if (texto.trim().isEmpty()) {
             System.out.println("Error: texto está vacío.");
             return false;
         }
-        
+
         try (FileWriter fw = new FileWriter(gestorTarea, true)) {
-                fw.write(texto + "\n");
-                System.out.println("? Tarea agregada: " + texto);
-                fw.close();
-                return true;
-            } catch (IOException e) {
-                System.out.println("Error al añadir la tarea: " + e.getMessage());
-                return false;
+            fw.write(numeroTareas + ". [] " + texto + "\n");
+            System.out.println("? Tarea agregada: " + texto);
+            fw.close();
+            
+            numeroTareas++;
+            return true;
+        } catch (IOException e) {
+            System.out.println("Error al añadir la tarea: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public String mostrarTareas() {
+        String contenido = "";
+
+        try (FileReader fr = new FileReader(path)) {
+            int caracter;
+
+            while ((caracter = fr.read()) != -1) {
+                contenido += ((char) caracter);
             }
+
+            return contenido;
+
+        } catch (IOException e) {
+            System.out.println("Error al leer archivo: " + e.getMessage());
+            return null;
+        }
     }
     
-    public boolean mostrarTarea() {
-        try (FileReader fr = new FileReader(path)) {
-
-            } catch (IOException e) {
-                System.out.println("Error al leer archivo: " + e.getMessage());
-                return null;
-            }
+    public String marcarTarea(int n) {
+        
     }
 }
