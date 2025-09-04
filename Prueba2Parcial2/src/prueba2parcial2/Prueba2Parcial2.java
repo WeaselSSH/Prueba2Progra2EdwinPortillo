@@ -35,6 +35,9 @@ public class Prueba2Parcial2 {
                         System.out.println(gt.mostrarTareas());
                         break;
                     case 3:
+                        System.out.print("Numero de tarea a completar: ");
+                        int numeroTarea = scanner.nextInt();
+                        gt.completarTarea(numeroTarea);
                         break;
                     default:
                         break;

@@ -33,7 +33,7 @@ public class GestorTareas {
             fw.write(numeroTareas + ". [] " + texto + "\n");
             System.out.println("? Tarea agregada: " + texto);
             fw.close();
-            
+
             numeroTareas++;
             return true;
         } catch (IOException e) {
@@ -59,8 +59,36 @@ public class GestorTareas {
             return null;
         }
     }
-    
-    public String marcarTarea(int n) {
-        
+
+    public void completarTarea(int numero) {
+        try {
+            String contenido;
+            try (FileReader fr = new FileReader(gestorTarea)) {
+                contenido = "";
+                int ch;
+                while ((ch = fr.read()) != -1) {
+                    contenido += (char) ch;
+                }
+            }
+
+            String buscarTarea = numero + ". [ ]";
+            String marcarTarea = numero + ". [V]";
+
+            if (contenido.contains(buscarTarea)) {
+                contenido = contenido.replace(buscarTarea, marcarTarea);
+
+                try (FileWriter fw = new FileWriter(gestorTarea)) {
+                    fw.write(contenido);
+                }
+
+                System.out.println("V Tarea " + numero + " completada.");
+            } else {
+                System.out.println("No se encontró la tarea " + numero);
+            }
+
+        } catch (IOException e) {
+            System.out.println("Error al completar tarea: " + e.getMessage());
+        }
     }
+
 }
